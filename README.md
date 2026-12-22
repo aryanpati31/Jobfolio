@@ -1,336 +1,215 @@
-\# Jobfolio
+# Jobfolio
 
+\<p align="center">   \<strong>Understand your resume. Decode the job description. Find your gaps.\</strong> \</p>
 
+\<p align="center">   An intelligent resume-to-job matching platform that helps candidates evaluate their skills, understand compatibility, and identify areas for improvement. \</p>
 
-\*\*Understand how well your resume aligns with a job description.\*\*
+\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Machine%20Learning-NLP-orange?style=for-the-badge](https://img.shields.io/badge/Machine%20Learning-NLP-orange?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-Active-success?style=for-the-badge](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)" /> \</p>
 
+---
 
+## Overview
 
-Jobfolio is a resume–job description matching application that helps candidates evaluate their suitability for a target role, identify relevant skills, uncover skill gaps, and discover areas for improvement.
+Jobfolio is an AI-powered resume analysis application designed to help job seekers understand how closely their resumes align with specific job descriptions.
 
+Instead of relying on simple keyword matching, Jobfolio combines semantic similarity and skill-based analysis to provide a more informative assessment of candidate-role compatibility.
 
+**The goal:** Make resume evaluation more transparent, actionable, and understandable.
 
-It combines semantic text similarity, TF-IDF, and a curated skill-matching system to generate an explainable analysis report.
+## Key Features
 
+| Feature               | Description                                                  |
+| --------------------- | ------------------------------------------------------------ |
+| Resume Parsing        | Upload resumes in PDF or DOCX format.                        |
+| Semantic Matching     | Compare resume and job description using text embeddings.    |
+| Skill Analysis        | Identify matched and missing skills.                         |
+| Compatibility Score   | Generate an indicative resume-job match score.               |
+| Skill Gap Analysis    | Highlight areas where candidates can improve.                |
+| Candidate Insights    | Provide actionable suggestions based on identified gaps.     |
+| Interactive Dashboard | View matching results through a clean, responsive interface. |
 
+## How It Works
 
-\## Features
+1. **Upload your resume** — Provide your resume in PDF or DOCX format.
+2. **Add a job description** — Paste the job description for the role you're targeting.
+3. **Analyse the match** — Jobfolio processes the resume and job description.
+4. **Explore the results** — Review the compatibility score, matched skills, missing skills, and improvement suggestions.
 
+## Matching Methodology
 
+Jobfolio uses a hybrid matching approach combining two techniques:
 
-\- \*\*Resume parsing:\*\* Upload PDF or DOCX resumes.
+- **TF-IDF and cosine similarity:** Evaluates textual similarity between the resume and job description.
+- **Semantic similarity:** Uses sentence embeddings to capture contextual relationships between text.
 
-\- \*\*Match score:\*\* Get an indicative compatibility score for a target role.
+The matching system combines these signals:
 
-\- \*\*Skill alignment:\*\* Identify matched required and preferred skills.
+| Component           | Weight |
+| ------------------- | -----: |
+| Semantic Similarity |    65% |
+| TF-IDF Similarity   |    35% |
 
-\- \*\*Skill gap analysis:\*\* Discover skills that are not identified in your resume.
+Skill coverage is also analysed to identify relevant and missing skills.
 
-\- \*\*Text similarity:\*\* Compare resume content with the job description.
+> **Important:** The match score is an indicative analysis, not a hiring prediction or guarantee of selection. Actual recruitment decisions involve many factors beyond resume similarity.
 
-\- \*\*Actionable insights:\*\* Receive suggestions for improving your profile.
+## Technology Stack
 
-\- \*\*Interactive interface:\*\* View results through a responsive React application.
+### Frontend
 
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- Lucide React
+- Recharts
 
+### Backend
 
-\## Technology Stack
+- Python
+- FastAPI
+- Uvicorn
+- PyMuPDF
+- python-docx
 
+### Machine Learning
 
+- FastEmbed
+- Sentence Transformers — `all-MiniLM-L6-v2`
+- Scikit-learn
+- NumPy
+- TF-IDF
+- Cosine Similarity
 
-| Layer | Technologies |
-
-|---|---|
-
-| Frontend | React, TypeScript, Vite |
-
-| Styling | Tailwind CSS |
-
-| Charts | Recharts |
-
-| Backend | Python, FastAPI |
-
-| NLP and matching | FastEmbed, TF-IDF, Cosine Similarity |
-
-| Machine Learning | NumPy, Scikit-learn |
-
-| Resume parsing | PyMuPDF, python-docx |
-
-
-
-\## Project Architecture
-
-
+## Project Structure
 
 ```text
-
 Jobfolio/
-
+│
 ├── backend/
-
 │   ├── app/
-
-│   │   ├── main.py
-
-│   │   └── services/
-
-│   │       ├── matcher.py
-
-│   │       └── resume\_parser.py
-
+│   │   ├── services/
+│   │   │   ├── matcher.py
+│   │   │   └── resume_parser.py
+│   │   └── main.py
+│   │
 │   └── requirements.txt
-
 │
-
 ├── frontend/
-
 │   ├── public/
-
 │   ├── src/
-
 │   ├── package.json
-
-│   └── package-lock.json
-
+│   └── .env.example
 │
-
 ├── .gitignore
-
 └── README.md
-
 ```
 
+## Getting Started
 
+### Prerequisites
 
-\## How the Matching Works
+- Python 3.12+
+- Node.js and npm
+- Git
 
-
-
-1\. The user uploads a resume in PDF or DOCX format.
-
-2\. The backend extracts readable text from the resume.
-
-3\. The user provides a job description.
-
-4\. The matching engine identifies skills in both documents using a curated skill dictionary.
-
-5\. TF-IDF and semantic similarity are used to compare the resume and job description.
-
-6\. The system calculates skill coverage and an indicative compatibility score.
-
-7\. The frontend displays matched skills, missing skills, and improvement insights.
-
-
-
-\## Local Setup
-
-
-
-\### Prerequisites
-
-
-
-\- Python 3.12
-
-\- Node.js and npm
-
-\- Git
-
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the repository
 
 ```bash
-
-git clone https://github.com/YOUR\_USERNAME/Jobfolio.git
-
+git clone https://github.com/aryanpati31/Jobfolio.git
 cd Jobfolio
-
 ```
 
-
-
-\### 2. Set up the backend
-
-
+### 2. Set up the backend
 
 ```bash
-
 cd backend
 
-
-
 python -m venv venv
-
 ```
-
-
 
 Activate the virtual environment:
 
-
-
-\*\*Windows PowerShell\*\*
-
-
+**Windows PowerShell**
 
 ```powershell
-
-.\\venv\\Scripts\\Activate.ps1
-
+.\venv\Scripts\Activate.ps1
 ```
-
-
 
 Install dependencies:
 
-
-
 ```bash
-
 pip install -r requirements.txt
-
 ```
-
-
 
 Start the backend:
 
-
-
 ```bash
-
 uvicorn app.main:app --reload
-
 ```
-
-
 
 Backend runs at:
 
-
-
 `http://localhost:8000`
-
-
 
 API documentation:
 
-
-
 `http://localhost:8000/docs`
 
-
-
-\### 3. Set up the frontend
-
-
+### 3. Set up the frontend
 
 Open another terminal:
 
-
-
 ```bash
-
 cd frontend
-
 npm install
-
 ```
 
+Create a `.env` file using `.env.example` and configure:
 
-
-Create your local environment file if needed:
-
-
-
-```powershell
-
-Copy-Item .env.example .env
-
+```env
+VITE_API_BASE_URL=http://localhost:8000
 ```
 
-
-
-Start the frontend:
-
-
+Start the development server:
 
 ```bash
-
 npm run dev
-
 ```
 
-
-
-Frontend runs at:
-
-
+Open:
 
 `http://localhost:5173`
 
+## API Endpoints
 
+| Method | Endpoint          | Description                              |
+| ------ | ----------------- | ---------------------------------------- |
+| GET    | `/`               | API information                          |
+| GET    | `/health`         | Backend health check                     |
+| POST   | `/api/v1/analyze` | Analyse resume against a job description |
 
-\## API Endpoint
+Interactive API documentation is available at `/docs`.
 
+## Future Improvements
 
+- More comprehensive skill extraction and synonym handling.
+- Support for additional resume formats.
+- Role-specific recommendations.
+- Improved matching evaluation using real-world feedback.
+- Deployment with publicly accessible frontend and backend.
 
-| Method | Endpoint | Description |
+## Author
 
-|---|---|---|
+**Aryan Pati**
 
-| GET | `/` | API welcome message |
+B.Tech — National Institute of Technology, Rourkela
 
-| GET | `/health` | Backend health check |
+[GitHub](https://github.com/aryanpati31)
 
-| POST | `/api/v1/analyze` | Analyse resume against job description |
+---
 
-
-
-\## Important Note
-
-
-
-The compatibility score is an indicative measure based on identified skills and text similarity. It is not a hiring prediction and does not guarantee interview selection.
-
-
-
-The system may not identify every skill, synonym, or equivalent experience. Results should be interpreted as guidance rather than a definitive assessment.
-
-
-
-\## Screenshots
-
-
-
-Screenshots of the application and analysis results will be added here.
-
-
-
-\## Future Improvements
-
-
-
-\- Expand the skill dictionary and synonym recognition.
-
-\- Improve skill extraction and matching accuracy.
-
-\- Add more detailed explanations for matching decisions.
-
-\- Deploy the frontend and backend for public access.
-
-
-
-\## Author
-
-
-
-\*\*Aryan Pati\*\*
-
-
-
-GitHub: \[@aryanpati31](https://github.com/aryanpati31)
-
+\<p align="center">
+&#x20; \<strong>Jobfolio\</strong>\<br/>
+&#x20; Make every application more informed.
+\</p>
