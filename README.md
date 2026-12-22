@@ -24,6 +24,16 @@ Jobfolio is an AI-powered resume analysis application designed to help job seeke
 Instead of relying on simple keyword matching, Jobfolio combines semantic similarity and skill-based analysis to provide a more informative assessment of candidate-role compatibility.
 
 **The goal:** Make resume evaluation more transparent, actionable, and understandable.
+## Screenshots
+
+### Resume Upload & Job Description
+![Jobfolio Upload](screenshots/jobfolio-upload.webp)
+
+### Resume Match Analysis
+![Jobfolio Results](screenshots/jobfolio-results.webp)
+
+### Skill Coverage & Recommendations
+![Jobfolio Skill Coverage](screenshots/jobfolio-skill-coverage.webp)
 
 ## Key Features
 
