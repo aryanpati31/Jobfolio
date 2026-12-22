@@ -1,10 +1,19 @@
 # Jobfolio
 
-\<p align="center">   \<strong>Understand your resume. Decode the job description. Find your gaps.\</strong> \</p>
+<p align="center">
+  <strong>Understand your resume. Decode the job description. Find your gaps.</strong>
+</p>
 
-\<p align="center">   An intelligent resume-to-job matching platform that helps candidates evaluate their skills, understand compatibility, and identify areas for improvement. \</p>
+<p align="center">
+  An intelligent resume-to-job matching platform that helps candidates evaluate their skills, understand compatibility, and identify areas for improvement.
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Machine%20Learning-NLP-orange?style=for-the-badge](https://img.shields.io/badge/Machine%20Learning-NLP-orange?style=for-the-badge)" />   \<img src="[https://img.shields.io/badge/Status-Active-success?style=for-the-badge](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/FastAPI-Python-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Machine%20Learning-NLP-orange?style=for-the-badge" alt="Machine Learning" />
+  <img src="https://img.shields.io/badge/Status-Active-success?style=for-the-badge" alt="Status" />
+</p>
 
 ---
 
@@ -18,15 +27,15 @@ Instead of relying on simple keyword matching, Jobfolio combines semantic simila
 
 ## Key Features
 
-| Feature               | Description                                                  |
-| --------------------- | ------------------------------------------------------------ |
-| Resume Parsing        | Upload resumes in PDF or DOCX format.                        |
-| Semantic Matching     | Compare resume and job description using text embeddings.    |
-| Skill Analysis        | Identify matched and missing skills.                         |
-| Compatibility Score   | Generate an indicative resume-job match score.               |
-| Skill Gap Analysis    | Highlight areas where candidates can improve.                |
-| Candidate Insights    | Provide actionable suggestions based on identified gaps.     |
-| Interactive Dashboard | View matching results through a clean, responsive interface. |
+| Feature | Description |
+|---|---|
+| Resume Parsing | Upload resumes in PDF or DOCX format. |
+| Semantic Matching | Compare resume and job description using text embeddings. |
+| Skill Analysis | Identify matched and missing skills. |
+| Compatibility Score | Generate an indicative resume-job match score. |
+| Skill Gap Analysis | Highlight areas where candidates can improve. |
+| Candidate Insights | Provide actionable suggestions based on identified gaps. |
+| Interactive Dashboard | Explore matching results through a responsive interface. |
 
 ## How It Works
 
@@ -42,21 +51,18 @@ Jobfolio uses a hybrid matching approach combining two techniques:
 - **TF-IDF and cosine similarity:** Evaluates textual similarity between the resume and job description.
 - **Semantic similarity:** Uses sentence embeddings to capture contextual relationships between text.
 
-The matching system combines these signals:
-
-| Component           | Weight |
-| ------------------- | -----: |
-| Semantic Similarity |    65% |
-| TF-IDF Similarity   |    35% |
+| Component | Weight |
+|---|---:|
+| Semantic Similarity | 65% |
+| TF-IDF Similarity | 35% |
 
 Skill coverage is also analysed to identify relevant and missing skills.
 
-> **Important:** The match score is an indicative analysis, not a hiring prediction or guarantee of selection. Actual recruitment decisions involve many factors beyond resume similarity.
+> **Important:** The match score is an indicative analysis, not a hiring prediction or guarantee of selection.
 
 ## Technology Stack
 
-### Frontend
-
+**Frontend**
 - React 19
 - TypeScript
 - Vite
@@ -64,18 +70,16 @@ Skill coverage is also analysed to identify relevant and missing skills.
 - Lucide React
 - Recharts
 
-### Backend
-
+**Backend**
 - Python
 - FastAPI
 - Uvicorn
 - PyMuPDF
 - python-docx
 
-### Machine Learning
-
+**Machine Learning**
 - FastEmbed
-- Sentence Transformers — `all-MiniLM-L6-v2`
+- all-MiniLM-L6-v2
 - Scikit-learn
 - NumPy
 - TF-IDF
@@ -85,14 +89,12 @@ Skill coverage is also analysed to identify relevant and missing skills.
 
 ```text
 Jobfolio/
-│
 ├── backend/
 │   ├── app/
 │   │   ├── services/
 │   │   │   ├── matcher.py
 │   │   │   └── resume_parser.py
 │   │   └── main.py
-│   │
 │   └── requirements.txt
 │
 ├── frontend/
@@ -124,13 +126,10 @@ cd Jobfolio
 
 ```bash
 cd backend
-
 python -m venv venv
 ```
 
-Activate the virtual environment:
-
-**Windows PowerShell**
+Activate the virtual environment on Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -148,13 +147,9 @@ Start the backend:
 uvicorn app.main:app --reload
 ```
 
-Backend runs at:
+Backend: `http://localhost:8000`
 
-`http://localhost:8000`
-
-API documentation:
-
-`http://localhost:8000/docs`
+API documentation: `http://localhost:8000/docs`
 
 ### 3. Set up the frontend
 
@@ -171,23 +166,21 @@ Create a `.env` file using `.env.example` and configure:
 VITE_API_BASE_URL=http://localhost:8000
 ```
 
-Start the development server:
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-Open:
-
-`http://localhost:5173`
+Open `http://localhost:5173`.
 
 ## API Endpoints
 
-| Method | Endpoint          | Description                              |
-| ------ | ----------------- | ---------------------------------------- |
-| GET    | `/`               | API information                          |
-| GET    | `/health`         | Backend health check                     |
-| POST   | `/api/v1/analyze` | Analyse resume against a job description |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | API information |
+| GET | `/health` | Backend health check |
+| POST | `/api/v1/analyze` | Analyse resume against a job description |
 
 Interactive API documentation is available at `/docs`.
 
@@ -197,7 +190,7 @@ Interactive API documentation is available at `/docs`.
 - Support for additional resume formats.
 - Role-specific recommendations.
 - Improved matching evaluation using real-world feedback.
-- Deployment with publicly accessible frontend and backend.
+- Public deployment of the frontend and backend.
 
 ## Author
 
@@ -205,8 +198,11 @@ Interactive API documentation is available at `/docs`.
 
 B.Tech — National Institute of Technology, Rourkela
 
-[GitHub](https://github.com/aryanpati31)
+[GitHub Profile](https://github.com/aryanpati31)
 
 ---
 
-\<p align="center">   \<strong>Jobfolio\</strong>\<br/>   Make every application more informed. \</p>
+<p align="center">
+  <strong>Jobfolio</strong><br/>
+  Make every application more informed.
+</p>
